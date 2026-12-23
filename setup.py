@@ -8,7 +8,6 @@ DESCRIPTION = "Neural Eikonal Solver: Framework for solving the eikonal equation
 URL = "https://github.com/sgrubas/NES"
 LICENSE = "MIT"
 AUTHOR = "Serafim Grubas, Anton Duchkov, Georgy Loginov, Nikolay Shilov"
-EMAIL = "serafimgrubas@gmail.com"
 KEYWORDS = ["Eikonal", "Seismic", "Traveltime"]
 CLASSIFIERS = [
                "Development Status :: 4 - Beta",
@@ -33,9 +32,7 @@ setup(
     long_description=LONG_DESCRIPTION,
     long_description_content_type="text/markdown",
     author=AUTHOR,
-    author_email=EMAIL,
     maintainer=AUTHOR,
-    maintainer_email=EMAIL,
     classifiers=CLASSIFIERS,
     keywords=KEYWORDS,
     packages=find_packages(exclude=["tests", "tests.*"]),
