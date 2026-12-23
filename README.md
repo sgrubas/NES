@@ -118,7 +118,7 @@ keywords = {Physics-informed neural network, Eikonal equation, Seismic, Travelti
 title = {Neural Eikonal Solver},
 journal = {GitHub},
 url = {https://github.com/sgrubas/NES},
-doi = {10.5281/zenodo.12588346},
+doi = {10.5281/zenodo.12588345},
 year = {2023},
 author = {Serafim Grubas and Anton Duchkov and Georgy Loginov}
 }
