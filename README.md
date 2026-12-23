@@ -132,7 +132,7 @@ author = {Serafim Grubas and Anton Duchkov and Georgy Loginov}
 *  Traveltime tomography
 
 # Developers
-Serafim Grubas (serafimgrubas@gmail.com) <br>
+Serafim Grubas <br>
 Nikolay Shilov <br>
 Anton Duchkov <br>
 Georgy Loginov
