@@ -182,25 +182,27 @@ def float64():
     """
         Computes in float64 during the test. Besides floatx, the default dtype policy of layers has to be set:
         Keras fixes it at the first layer ever built. Keras >= 3.16 keeps 64-bit arrays only in its x64 mode
-        'explicit_x64', which sets the matching flag of JAX; with older versions, JAX needs them enabled directly.
+        'explicit_x64'. JAX also needs them enabled, after the x64 mode is set (Keras warns otherwise).
     """
     floatx, policy = keras.config.floatx(), keras.config.dtype_policy()
     has_x64_mode = hasattr(keras.config, 'set_x64_mode')
+    jax_flags = {}
     if keras.backend.backend() == 'jax':
         import jax
-        flag, value = ('jax_explicit_x64_dtypes', 'allow') if has_x64_mode else ('jax_enable_x64', True)
-        jax_x64 = getattr(jax.config, flag)
-        jax.config.update(flag, value)
+        flags = ['jax_enable_x64'] + ['jax_explicit_x64_dtypes'] * has_x64_mode    # Keras sets the second one
+        jax_flags = {flag: getattr(jax.config, flag) for flag in flags}
     if has_x64_mode:
         x64_mode = keras.config.x64_mode()
         keras.config.set_x64_mode('explicit_x64')
+    if jax_flags:
+        jax.config.update('jax_enable_x64', True)
     keras.config.set_floatx('float64')
     keras.config.set_dtype_policy('float64')
     yield
     keras.config.set_floatx(floatx)
     keras.config.set_dtype_policy(policy)
-    if keras.backend.backend() == 'jax':
-        jax.config.update(flag, jax_x64)
+    for flag, value in jax_flags.items():
+        jax.config.update(flag, value)
     if has_x64_mode:
         keras.config.set_x64_mode(x64_mode)
 
@@ -232,7 +234,7 @@ def test_float64_homogeneous(float64):
 def test_float64_activations(float64, act):
     z = RNG.uniform(-2, 2, 64)
     ref = {'tanh': np.tanh, 'atan': np.arctan, 'sin': np.sin, 'sinc': lambda z: np.sin(z) / z}[act]
-    out = keras.ops.convert_to_numpy(ACTS[act](keras.ops.convert_to_tensor(z, dtype='float64')))
+    out = keras.ops.convert_to_numpy(ACTS[act](keras.ops.convert_to_tensor(z)))
     assert out.dtype == np.float64
     assert np.abs(out - ref(z)).max() < 1e-14
 

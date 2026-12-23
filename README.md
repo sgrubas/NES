@@ -41,12 +41,14 @@ NES computes in float32 by default. For float64, set it before building any mode
 import os
 os.environ["KERAS_BACKEND"] = "jax"
 import keras
-keras.config.set_x64_mode("explicit_x64")   # Keras >= 3.16, see below for older versions
+keras.config.set_x64_mode("explicit_x64")   # Keras >= 3.16 only
+import jax
+jax.config.update("jax_enable_x64", True)   # JAX only, after the x64 mode of Keras
 keras.config.set_floatx("float64")
 keras.config.set_dtype_policy("float64")    # Keras fixes the layer dtype policy when the first layer is built
 import NES
 ```
-Without the x64 mode, Keras >= 3.16 computes in float32 on JAX and PyTorch, whatever `floatx` is. Older versions of Keras do not have it: leave the line out and, on JAX, enable 64-bit arrays with `jax.config.update("jax_enable_x64", True)` instead.
+Without the x64 mode, Keras >= 3.16 computes in float32 on JAX and PyTorch, whatever `floatx` is. Older versions of Keras do not have this mode, so leave the line out.
 
 # Quick example
 ```python
