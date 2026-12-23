@@ -4,6 +4,21 @@ All notable changes to NES are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-23
+
+The NES code is unchanged from 0.3.0; this release corrects how to enable float64 with Keras >= 3.16.
+
+### Fixed
+- float64 mode on JAX and PyTorch: Keras >= 3.16 computes in float32 whatever `floatx` is, unless its x64 mode
+  is on. With the instructions of 0.3.0, traveltimes were limited to about 1e-7 relative error. The README now
+  sets `keras.config.set_x64_mode("explicit_x64")`, and on JAX also `jax_enable_x64`. The tests do the same.
+- The install commands in `notebooks/NES_HPO_Optuna.ipynb` and `benchmarks/reciprocity.py` pointed to a
+  development branch; they now install from `main`.
+
+### Changed
+- The README cites the Zenodo DOI of all versions, [10.5281/zenodo.12588345](https://doi.org/10.5281/zenodo.12588345).
+- The CI actions run on Node.js 24.
+
 ## [0.3.0] - 2026-09-30
 
 NES now runs on [Keras 3](https://keras.io/keras_3/) with the **JAX**, **TensorFlow** or **PyTorch** backend.
@@ -60,5 +75,6 @@ The public API of 0.2 is unchanged, and models saved by 0.2 still load.
 TensorFlow 2 / Keras 2 implementation accompanying the paper
 ([J. Comput. Phys. 474, 111789, 2023](https://doi.org/10.1016/j.jcp.2022.111789)). See the git history.
 
+[0.3.1]: https://github.com/sgrubas/NES/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/sgrubas/NES/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/sgrubas/NES/releases/tag/v0.2.2

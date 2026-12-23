@@ -5,7 +5,7 @@ Speed and accuracy of the reciprocity modes of NES-TP on an analytic model (vert
     KERAS_BACKEND=torch python benchmarks/reciprocity.py --epochs 5 --no-accuracy   # speed only
 
 On Google Colab (GPU runtime), in a cell:
-    !git clone -q -b keras3 https://github.com/sgrubas/NES && pip -q install -e NES
+    !git clone -q https://github.com/sgrubas/NES && pip -q install -e NES
     !for b in jax tensorflow torch; do KERAS_BACKEND=$b python NES/benchmarks/reciprocity.py --no-accuracy \
         --epochs 10 --n-train 100000 --batch 25000; done
 

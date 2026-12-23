@@ -2,7 +2,7 @@
 Neural Eikonal Solver (NES) on Keras 3: runs on the JAX, TensorFlow or PyTorch backend.
 Select the backend before importing NES (or keras): `os.environ["KERAS_BACKEND"] = "jax"`.
 """
-__version__ = '0.3.0'
+__version__ = '0.3.1'
 
 from .NeuralEikonalSolver import NES_OP, NES_TP
 from .utils import NES_EarlyStopping, LossesHolder, Uniform_PDF, RegularGrid
